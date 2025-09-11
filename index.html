@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shahul Hameed Khan | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #f4f4f4 60%, #e0e7ef 100%);
+      color: #222;
+    }
+    header {
+      background: #222c36;
+      color: white;
+      padding: 2rem 1rem 1rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      object-fit: cover;
+      margin-top: -60px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      background: #fff;
+    }
+    nav {
+      margin-top: 1rem;
+    }
+    nav a {
+      margin: 0 1.2rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #ffd166;
+    }
+    .social-links {
+      margin-top: 0.8rem;
+    }
+    .social-links a {
+      color: #ffd166;
+      margin: 0 0.5rem;
+      font-size: 1.3rem;
+      transition: color 0.2s;
+    }
+    .social-links a:hover {
+      color: #fff;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(44,62,80,0.07);
+      padding: 2rem;
+    }
+    section {
+      margin-bottom: 2.5rem;
+      animation: fadeIn 1s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: none;}
+    }
+    h2 {
+      color: #222c36;
+      margin-bottom: 1rem;
+      border-left: 4px solid #ffd166;
+      padding-left: 0.7rem;
+      font-size: 1.5rem;
+    }
+    ul.skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      list-style: none;
+      padding: 0;
+    }
+    ul.skills-list li {
+      background: #e0e7ef;
+      color: #222c36;
+      padding: 0.7rem 1.2rem;
+      border-radius: 24px;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+      transition: background 0.2s;
+    }
+    ul.skills-list li:hover {
+      background: #ffd166;
+      color: #222c36;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: #f8fafc;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(44,62,80,0.06);
+      padding: 1.2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .project-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 24px rgba(44,62,80,0.13);
+    }
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #222c36;
+    }
+    .project-desc {
+      flex: 1;
+      color: #444;
+      margin-bottom: 0.7rem;
+    }
+    .project-links a {
+      color: #222c36;
+      margin-right: 0.7rem;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .project-links a:hover {
+      color: #ffd166;
+    }
+    .contact-info p {
+      margin: 0.4rem 0;
+    }
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      background: #222c36;
+      color: #fff;
+      border-radius: 0 0 16px 16px;
+      margin: 2rem auto 0 auto;
+      max-width: 900px;
+      font-size: 1rem;
+    }
+    @media (max-width: 600px) {
+      main { padding: 1rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .profile-img { width: 90px; height: 90px; margin-top: -45px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="profile.jpg" alt="Shahul Hameed Khan" class="profile-img" />
+    <h1>Shahul Hameed Khan</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="social-links">
+      <a href="https://github.com/shahulhameedkhan" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/in/shahulhameedkhan" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="mailto:shahulhameedkhanm@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I'm Shahul Hameed Khan, a second-year B.Sc. Computer Science student specializing in Artificial Intelligence and Data Science. I’m passionate about building intuitive web interfaces and exploring intelligent systems that solve real-world problems. With a strong foundation in HTML, CSS, JavaScript, and Python, I enjoy turning ideas into clean, functional code. I'm always eager to learn, collaborate, and grow in the tech space.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills-list">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript (ES6+)</li>
+        <li>Python</li>
+        <li>React.js</li>
+        <li>Git & GitHub</li>
+        <li>Data Science</li>
+        <li>AI/ML Basics</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-title">Personal Portfolio Website</div>
+          <div class="project-desc">A responsive portfolio website to showcase my skills, projects, and contact information. Built with HTML, CSS, and JavaScript.</div>
+          <div class="project-links">
+            <a href="#" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" title="Source Code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-title">Weather App</div>
+          <div class="project-desc">A simple weather app using JavaScript and OpenWeatherMap API to display real-time weather data for any city.</div>
+          <div class="project-links">
+            <a href="#" title="View Live"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" title="Source Code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-title">AI Chatbot (Python)</div>
+          <div class="project-desc">A basic AI chatbot built with Python and NLTK, capable of answering simple queries and learning from user input.</div>
+          <div class="project-links">
+            <a href="#" title="Source Code"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <h2>Certificates</h2>
+      <p>You can download my certificates from the following links:</p>
+      <ul>
+        <li><a href="E:\portfolio\IBMDesign20250911-31-foveu9.pdf" title="Certificate">Certificate</a></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:shahulhameedkhanm@gmail.com">shahulhameedkhanm@gmail.com</a></p>
+        <p><strong>Phone:</strong> +91-9865757700</p>
+        <p><strong>Location:</strong> Tamil Nadu, India</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Shahul Hameed Khan &mdash; Connect with me on <a href="https://github.com/shahulhameedkhan" style="color:#ffd166;">GitHub</a></p>
+  </footer>
+</body>
+</html>
