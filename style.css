@@ -1,19 +1,29 @@
 /* ==========================================================================
-   Shahul Hameed Khan — Editorial Minimalist Portfolio
-   Inspired by high-contrast off-white & charcoal editorial typography
+   Shahul Hameed Khan — Colorful Editorial Portfolio
+   Vibrant multi-hue gradients on a crisp warm-white editorial canvas
    ========================================================================== */
 
 :root {
-  --bg: #f6f5f1;
+  --bg: #f8f7f4;
   --bg-elevated: #ffffff;
-  --bg-subtle: #eceae3;
-  --ink: #141414;
-  --ink-secondary: #5a5a56;
-  --ink-muted: #8b8b84;
-  --border: rgba(20, 20, 20, 0.11);
-  --border-strong: rgba(20, 20, 20, 0.24);
-  --pill-bg: #141414;
-  --pill-ink: #f6f5f1;
+  --bg-subtle: #f1efe9;
+  --ink: #141418;
+  --ink-secondary: #4c4d57;
+  --ink-muted: #7c7d88;
+  --border: rgba(20, 20, 28, 0.1);
+  --border-strong: rgba(99, 102, 241, 0.35);
+
+  --c-blue: #2563eb;
+  --c-cyan: #06b6d4;
+  --c-violet: #7c3aed;
+  --c-pink: #ec4899;
+  --c-amber: #f59e0b;
+  --c-emerald: #10b981;
+
+  --grad-brand: linear-gradient(135deg, #2563eb 0%, #7c3aed 48%, #ec4899 82%, #f59e0b 100%);
+  --grad-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(236, 72, 153, 0.12));
+  --pill-bg: #141418;
+  --pill-ink: #ffffff;
   --radius-lg: 22px;
   --radius-md: 14px;
   --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -35,30 +45,36 @@ html {
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(at 8% 12%, rgba(56, 189, 248, 0.22) 0px, transparent 48%),
+    radial-gradient(at 92% 10%, rgba(236, 72, 153, 0.18) 0px, transparent 46%),
+    radial-gradient(at 85% 60%, rgba(124, 58, 237, 0.14) 0px, transparent 50%),
+    radial-gradient(at 14% 82%, rgba(245, 158, 11, 0.16) 0px, transparent 48%);
+  background-attachment: fixed;
   color: var(--ink);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle architectural dot/grid texture */
+/* Subtle architectural dot texture */
 .bg-grid {
   position: fixed;
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background-image: radial-gradient(rgba(20, 20, 20, 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(99, 102, 241, 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Hairline Scroll Progress */
+/* Colorful Scroll Progress */
 .scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
-  height: 2.5px;
+  height: 3.5px;
   width: 0%;
-  background: var(--ink);
+  background: var(--grad-brand);
   z-index: 1000;
   transition: width 0.08s linear;
 }
@@ -69,9 +85,9 @@ body {
   top: 0;
   z-index: 900;
   padding: 1rem 1.5rem;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(246, 245, 241, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: rgba(248, 247, 244, 0.78);
 }
 
 .nav-container {
@@ -84,23 +100,26 @@ body {
 }
 
 .brand-logo {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   text-decoration: none;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
 }
 
 .nav-pill-wrap {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--border);
   padding: 0.3rem;
   border-radius: 999px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.07);
 }
 
 .nav-links {
@@ -117,16 +136,17 @@ body {
   font-weight: 500;
   padding: 0.42rem 0.95rem;
   border-radius: 999px;
-  transition: color var(--transition), background-color var(--transition);
+  transition: color var(--transition), background var(--transition);
 }
 
 .nav-links a:hover {
-  color: var(--ink);
+  color: var(--c-violet);
 }
 
 .nav-links a.active {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
+  background: var(--grad-brand);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
 }
 
 .nav-status {
@@ -136,21 +156,25 @@ body {
   font-size: 0.8rem;
   color: var(--ink-secondary);
   font-weight: 500;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
 }
 
 .status-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #16a34a;
-  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.5);
+  background: var(--c-emerald);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
   animation: pulse 2.2s infinite;
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
-  70% { box-shadow: 0 0 0 7px rgba(22, 163, 74, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 .menu-toggle {
@@ -174,7 +198,7 @@ body {
 }
 
 /* ==========================================================================
-   HERO — Giant Display Name + Overlapping Portrait
+   HERO — Colorful Giant Display Name + Full-Color Portrait
    ========================================================================== */
 .hero {
   position: relative;
@@ -187,10 +211,10 @@ body {
 
 .hero-top-meta {
   display: flex;
-  align-items: baseline;
-  gap: 1.25rem;
+  align-items: center;
+  gap: 1.1rem;
   flex-wrap: wrap;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
   position: relative;
   z-index: 3;
 }
@@ -206,10 +230,14 @@ body {
 
 .hero-role {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--c-violet);
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
 }
 
 .hero-stage {
@@ -226,7 +254,10 @@ body {
   line-height: 0.88;
   letter-spacing: -0.055em;
   text-transform: uppercase;
-  color: var(--ink);
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   user-select: none;
   position: relative;
   z-index: 1;
@@ -234,30 +265,41 @@ body {
 }
 
 .hero-display-name .name-fade {
-  color: rgba(20, 20, 20, 0.22);
+  opacity: 0.32;
 }
 
 .hero-portrait-wrap {
   position: absolute;
   right: 2%;
-  bottom: -36px;
-  width: clamp(200px, 27vw, 350px);
-  height: clamp(260px, 36vw, 450px);
+  bottom: -32px;
+  width: clamp(210px, 27vw, 355px);
+  height: clamp(275px, 37vw, 460px);
   z-index: 2;
   pointer-events: none;
   transition: transform 0.25s ease-out;
+}
+
+.hero-portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 200px 200px 26px 26px;
+  background: var(--grad-brand);
+  opacity: 0.28;
+  filter: blur(26px);
+  z-index: -1;
 }
 
 .hero-portrait {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
-  border-radius: 180px 180px 18px 18px;
-  filter: contrast(1.03) grayscale(12%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+  object-position: center 20%;
+  border-radius: 190px 190px 20px 20px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  box-shadow: 0 24px 60px rgba(37, 99, 235, 0.18);
 }
 
 .hero-bottom {
@@ -272,11 +314,11 @@ body {
 }
 
 .hero-bio-block {
-  max-width: 470px;
+  max-width: 480px;
 }
 
 .hero-desc {
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--ink-secondary);
   margin-bottom: 1.5rem;
 }
@@ -292,37 +334,37 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.85rem 1.5rem;
+  padding: 0.85rem 1.55rem;
   border-radius: 999px;
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .btn-dark {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
-  box-shadow: 0 10px 26px rgba(20, 20, 20, 0.14);
+  background: var(--grad-brand);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.28);
 }
 
 .btn-dark:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(20, 20, 20, 0.22);
+  box-shadow: 0 14px 34px rgba(236, 72, 153, 0.35);
 }
 
 .btn-outline {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--c-violet);
+  border-color: rgba(124, 58, 237, 0.3);
 }
 
 .btn-outline:hover {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
-  border-color: var(--pill-bg);
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
   transform: translateY(-2px);
 }
 
@@ -330,15 +372,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--ink-secondary);
+  color: var(--c-blue);
   text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: color var(--transition);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color var(--transition), transform var(--transition);
 }
 
 .text-link:hover {
-  color: var(--ink);
+  color: var(--c-pink);
+  transform: translateY(1px);
 }
 
 .scroll-circle-btn {
@@ -346,20 +389,21 @@ body {
   height: 52px;
   border-radius: 50%;
   background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  color: var(--ink);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  color: var(--c-violet);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-  transition: transform var(--transition), background-color var(--transition), color var(--transition);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.12);
+  transition: transform var(--transition), background var(--transition), color var(--transition);
 }
 
 .scroll-circle-btn:hover {
   transform: translateY(3px);
-  background: var(--pill-bg);
-  color: var(--pill-ink);
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 /* ==========================================================================
@@ -381,11 +425,15 @@ section.section {
 
 .section-eyebrow {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-muted);
-  display: block;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
   margin-bottom: 0.4rem;
 }
 
@@ -396,9 +444,10 @@ section.section {
   line-height: 1.1;
 }
 
-/* Editorial Cards */
+/* Colorful Editorial Cards */
 .card {
-  background: var(--bg-elevated);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 1.85rem;
@@ -407,7 +456,7 @@ section.section {
 
 .card:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 18px 42px rgba(20, 20, 20, 0.06);
+  box-shadow: 0 18px 42px rgba(99, 102, 241, 0.1);
 }
 
 /* About */
@@ -437,17 +486,26 @@ section.section {
 }
 
 .stat-item {
-  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 1.2rem;
+  background: #ffffff;
 }
+
+.stat-item:nth-child(1) { background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(6, 182, 212, 0.08)); }
+.stat-item:nth-child(2) { background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(236, 72, 153, 0.08)); }
+.stat-item:nth-child(3) { background: linear-gradient(135deg, rgba(236, 72, 153, 0.08), rgba(245, 158, 11, 0.08)); }
+.stat-item:nth-child(4) { background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 182, 212, 0.08)); }
 
 .stat-num {
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .stat-label {
@@ -477,9 +535,9 @@ section.section {
 
 .filter-btn.active,
 .filter-btn:hover {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
-  border-color: var(--pill-bg);
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .skills-grid {
@@ -496,22 +554,38 @@ section.section {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.95rem;
-  transition: transform var(--transition), background-color var(--transition), color var(--transition), border-color var(--transition);
+  transition: transform var(--transition), background var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
 
 .skill-pill i {
-  font-size: 1.2rem;
-  width: 22px;
+  font-size: 1.25rem;
+  width: 24px;
   text-align: center;
+  transition: color var(--transition);
 }
+
+/* Brand icon colors */
+.skill-pill:nth-child(1) i { color: #e34f26; }
+.skill-pill:nth-child(2) i { color: #264de4; }
+.skill-pill:nth-child(3) i { color: #eab308; }
+.skill-pill:nth-child(4) i { color: #06b6d4; }
+.skill-pill:nth-child(5) i { color: #3776ab; }
+.skill-pill:nth-child(6) i { color: #7c3aed; }
+.skill-pill:nth-child(7) i { color: #ec4899; }
+.skill-pill:nth-child(8) i { color: #f05032; }
 
 .skill-pill:hover {
   transform: translateY(-3px);
-  background: var(--pill-bg);
-  color: var(--pill-ink);
-  border-color: var(--pill-bg);
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.22);
+}
+
+.skill-pill:hover i {
+  color: #ffffff;
 }
 
 .skill-pill.hidden {
@@ -533,15 +607,23 @@ section.section {
   justify-content: space-between;
   transform-style: preserve-3d;
   will-change: transform;
+  border-top: 3px solid transparent;
 }
+
+.project-card:nth-child(6n + 1) { border-top-color: var(--c-blue); }
+.project-card:nth-child(6n + 2) { border-top-color: var(--c-violet); }
+.project-card:nth-child(6n + 3) { border-top-color: var(--c-pink); }
+.project-card:nth-child(6n + 4) { border-top-color: var(--c-amber); }
+.project-card:nth-child(6n + 5) { border-top-color: var(--c-emerald); }
+.project-card:nth-child(6n + 6) { border-top-color: var(--c-cyan); }
 
 .project-card::before {
   content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(20, 20, 20, 0.055),
+    380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(124, 58, 237, 0.11),
     transparent 60%
   );
   opacity: 0;
@@ -563,7 +645,11 @@ section.section {
 .project-index {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.82rem;
-  color: var(--ink-muted);
+  font-weight: 600;
+  color: var(--c-violet);
+  background: rgba(124, 58, 237, 0.1);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
 }
 
 .project-links {
@@ -582,13 +668,13 @@ section.section {
   color: var(--ink);
   text-decoration: none;
   font-size: 0.9rem;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .project-links a:hover {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
-  border-color: var(--pill-bg);
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .project-title {
@@ -614,11 +700,12 @@ section.section {
 .tech-tag {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.74rem;
+  font-weight: 500;
   padding: 0.28rem 0.65rem;
   border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink-secondary);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(124, 58, 237, 0.08));
+  color: var(--c-violet);
+  border: 1px solid rgba(124, 58, 237, 0.2);
 }
 
 /* Certificates */
@@ -628,6 +715,7 @@ section.section {
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(245, 158, 11, 0.06));
 }
 
 .cert-info {
@@ -637,16 +725,17 @@ section.section {
 }
 
 .cert-icon {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 14px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(236, 72, 153, 0.25);
 }
 
 .cert-info h3 {
@@ -698,9 +787,10 @@ section.section {
 }
 
 .contact-item-left i {
-  font-size: 1.1rem;
-  width: 22px;
+  font-size: 1.15rem;
+  width: 24px;
   text-align: center;
+  color: var(--c-violet);
 }
 
 .contact-label {
@@ -718,22 +808,22 @@ section.section {
 }
 
 .copy-btn {
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--ink);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  background: rgba(124, 58, 237, 0.08);
+  color: var(--c-violet);
   border-radius: 999px;
-  padding: 0.35rem 0.8rem;
+  padding: 0.35rem 0.85rem;
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);
   flex-shrink: 0;
 }
 
 .copy-btn:hover {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
-  border-color: var(--pill-bg);
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 .contact-form {
@@ -760,14 +850,15 @@ section.section {
   color: var(--ink);
   font-family: inherit;
   font-size: 0.94rem;
-  transition: border-color var(--transition), background-color var(--transition);
+  transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--ink);
+  border-color: var(--c-violet);
   background: var(--bg-elevated);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
 }
 
 /* Footer */
@@ -791,12 +882,13 @@ footer {
 }
 
 .footer-links a {
-  color: var(--ink);
+  color: var(--c-violet);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .footer-links a:hover {
+  color: var(--c-pink);
   text-decoration: underline;
 }
 
@@ -808,9 +900,9 @@ footer {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(124, 58, 237, 0.25);
   background: var(--bg-elevated);
-  color: var(--ink);
+  color: var(--c-violet);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -818,7 +910,7 @@ footer {
   opacity: 0;
   pointer-events: none;
   transform: translateY(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.16);
   transition: all var(--transition);
   z-index: 800;
 }
@@ -830,8 +922,9 @@ footer {
 }
 
 .back-to-top:hover {
-  background: var(--pill-bg);
-  color: var(--pill-ink);
+  background: var(--grad-brand);
+  color: #ffffff;
+  border-color: transparent;
 }
 
 /* Toast */
@@ -840,15 +933,17 @@ footer {
   bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%) translateY(20px);
-  background: var(--pill-bg);
-  color: var(--pill-ink);
+  background: var(--grad-brand);
+  color: #ffffff;
   padding: 0.7rem 1.3rem;
   border-radius: 999px;
   font-size: 0.88rem;
+  font-weight: 500;
   opacity: 0;
   pointer-events: none;
   transition: all 0.28s ease;
   z-index: 1000;
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.3);
 }
 
 .toast.show {
@@ -884,8 +979,8 @@ footer {
     position: relative;
     right: auto;
     bottom: auto;
-    width: 220px;
-    height: 270px;
+    width: 230px;
+    height: 290px;
   }
   .about-grid,
   .contact-grid {
