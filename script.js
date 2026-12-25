@@ -7,7 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroParallax();
   initCursorGlow();
   initScrollEffects();
+  initEduCards();
   initSkillFilters();
+  initCredTabsAndTilt();
   initOrbitProjects();
   initCardSpotlight();
   initCopyButtons();
@@ -286,9 +288,50 @@ function initOrbitProjects() {
   startAuto();
 }
 
+// 4b. Interactive Education Cards
+function initEduCards() {
+  const eduCards = document.querySelectorAll(".edu-card");
+  eduCards.forEach(card => {
+    card.addEventListener("click", () => {
+      eduCards.forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+    });
+  });
+}
+
+// 4c. Interactive Credentials Tabs & 3D Tilt
+function initCredTabsAndTilt() {
+  const tabs = document.querySelectorAll(".cred-tab");
+  const cards = document.querySelectorAll(".cred-card");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const filter = tab.dataset.cred;
+      cards.forEach(c => {
+        const match = filter === "all" || c.dataset.credType === filter;
+        c.classList.toggle("hidden", !match);
+      });
+    });
+  });
+
+  cards.forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -8;
+      const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 8;
+      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "";
+    });
+  });
+}
+
 // 7. Mouse Spotlight on Cards
 function initCardSpotlight() {
-  document.querySelectorAll(".project-card").forEach(card => {
+  document.querySelectorAll(".card").forEach(card => {
     card.addEventListener("mousemove", e => {
       const rect = card.getBoundingClientRect();
       card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
