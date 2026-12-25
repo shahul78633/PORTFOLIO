@@ -149,10 +149,36 @@ function initScrollEffects() {
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 }
 
-// 5. Skill Category Filter
+// 5. Interactive Magnetic Skills + Live Inspector
 function initSkillFilters() {
-  const buttons = document.querySelectorAll(".filter-btn");
+  const buttons = document.querySelectorAll(".skills-filter .filter-btn");
   const pills = document.querySelectorAll(".skill-pill");
+  const badge = document.getElementById("inspector-badge");
+  const text = document.getElementById("inspector-text");
+
+  const selectSkill = pill => {
+    pills.forEach(p => p.classList.remove("active-skill"));
+    pill.classList.add("active-skill");
+    const label = pill.querySelector("span")?.textContent || "SKILL";
+    if (badge) badge.textContent = label.toUpperCase();
+    if (text) text.textContent = pill.dataset.detail || "";
+  };
+
+  if (pills.length > 0) selectSkill(pills[0]);
+
+  pills.forEach(pill => {
+    pill.addEventListener("mouseenter", () => selectSkill(pill));
+    pill.addEventListener("click", () => selectSkill(pill));
+    pill.addEventListener("mousemove", e => {
+      const rect = pill.getBoundingClientRect();
+      const dx = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      const dy = ((e.clientY - rect.top) / rect.height - 0.5) * 8;
+      pill.style.transform = `translate3d(${dx}px, ${dy - 3}px, 0)`;
+    });
+    pill.addEventListener("mouseleave", () => {
+      pill.style.transform = "";
+    });
+  });
 
   buttons.forEach(btn => {
     btn.addEventListener("click", () => {
@@ -160,10 +186,13 @@ function initSkillFilters() {
       btn.classList.add("active");
 
       const filter = btn.dataset.filter;
+      let firstVisible = null;
       pills.forEach(pill => {
         const match = filter === "all" || pill.dataset.category === filter;
         pill.classList.toggle("hidden", !match);
+        if (match && !firstVisible) firstVisible = pill;
       });
+      if (firstVisible) selectSkill(firstVisible);
     });
   });
 }
@@ -299,34 +328,99 @@ function initEduCards() {
   });
 }
 
-// 4c. Interactive Credentials Tabs & 3D Tilt
+// 4c. Interactive 3D Stacked Deck for Certifications & Achievements
 function initCredTabsAndTilt() {
   const tabs = document.querySelectorAll(".cred-tab");
-  const cards = document.querySelectorAll(".cred-card");
+  const deckCards = Array.from(document.querySelectorAll(".cred-deck-card"));
+  const indexItems = Array.from(document.querySelectorAll(".cred-index-item"));
+  const deckStage = document.getElementById("cred-deck-stage");
+  const prevBtn = document.getElementById("cred-prev");
+  const nextBtn = document.getElementById("cred-next");
+  const shuffleBtn = document.getElementById("cred-shuffle");
+
+  if (deckCards.length === 0) return;
+
+  let activeFilter = "all";
+  let visibleIndices = deckCards.map((_, i) => i);
+  let pos = 0;
+
+  function renderDeck() {
+    const len = visibleIndices.length;
+    deckCards.forEach((card, i) => {
+      const idxInVisible = visibleIndices.indexOf(i);
+      if (idxInVisible === -1) {
+        card.classList.add("is-hidden");
+        return;
+      }
+      card.classList.remove("is-hidden");
+
+      const depth = (idxInVisible - pos + len) % len;
+      if (depth === 0) {
+        card.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+        card.style.opacity = "1";
+        card.style.zIndex = `${len + 10}`;
+      } else if (depth <= 3) {
+        const y = depth * 12;
+        const rot = depth % 2 === 1 ? depth * 1.6 : -depth * 1.4;
+        const scale = 1 - depth * 0.045;
+        card.style.transform = `translate3d(${depth * 6}px, ${y}px, 0) rotate(${rot}deg) scale(${scale})`;
+        card.style.opacity = `${1 - depth * 0.18}`;
+        card.style.zIndex = `${len + 10 - depth}`;
+      } else {
+        card.style.transform = "translate3d(0, 36px, 0) scale(0.84)";
+        card.style.opacity = "0";
+        card.style.zIndex = "1";
+      }
+    });
+
+    const activeRealIdx = visibleIndices[pos];
+    indexItems.forEach((item, i) => {
+      item.classList.toggle("active", i === activeRealIdx);
+    });
+  }
+
+  function step(delta) {
+    const len = visibleIndices.length;
+    if (len === 0) return;
+    pos = (pos + delta + len) % len;
+    renderDeck();
+  }
 
   tabs.forEach(tab => {
     tab.addEventListener("click", () => {
       tabs.forEach(t => t.classList.remove("active"));
       tab.classList.add("active");
-      const filter = tab.dataset.cred;
-      cards.forEach(c => {
-        const match = filter === "all" || c.dataset.credType === filter;
-        c.classList.toggle("hidden", !match);
+      activeFilter = tab.dataset.cred;
+
+      visibleIndices = [];
+      deckCards.forEach((card, i) => {
+        const match = activeFilter === "all" || card.dataset.credType === activeFilter;
+        if (match) visibleIndices.push(i);
+        indexItems[i]?.classList.toggle("hidden", !match);
       });
+      pos = 0;
+      renderDeck();
     });
   });
 
-  cards.forEach(card => {
-    card.addEventListener("mousemove", e => {
-      const rect = card.getBoundingClientRect();
-      const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -8;
-      const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 8;
-      card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
-    });
+  indexItems.forEach((item, realIdx) => {
+    const activate = () => {
+      const idxInVis = visibleIndices.indexOf(realIdx);
+      if (idxInVis !== -1) {
+        pos = idxInVis;
+        renderDeck();
+      }
+    };
+    item.addEventListener("click", activate);
+    item.addEventListener("mouseenter", activate);
   });
+
+  deckStage?.addEventListener("click", () => step(1));
+  prevBtn?.addEventListener("click", () => step(-1));
+  nextBtn?.addEventListener("click", () => step(1));
+  shuffleBtn?.addEventListener("click", () => step(1));
+
+  renderDeck();
 }
 
 // 7. Mouse Spotlight on Cards
