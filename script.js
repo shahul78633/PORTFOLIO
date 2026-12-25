@@ -1,13 +1,15 @@
 // ==========================================================================
-// Shahul Hameed Khan — Editorial Portfolio Interactions
+// Shahul Hameed Khan — Interactive Editorial Portfolio
 // ==========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
   initHeroParallax();
+  initCursorGlow();
   initScrollEffects();
   initSkillFilters();
-  initProjectTiltAndSpotlight();
+  initOrbitProjects();
+  initCardSpotlight();
   initCopyButtons();
   initContactForm();
 });
@@ -53,8 +55,8 @@ function initHeroParallax() {
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-    nameEl.style.transform = `translate3d(${x * -14}px, ${y * -8}px, 0)`;
-    portraitEl.style.transform = `translate3d(${x * 18}px, ${y * 12}px, 0)`;
+    nameEl.style.transform = `translate3d(${x * -16}px, ${y * -10}px, 0)`;
+    portraitEl.style.transform = `translate3d(${x * 20}px, ${y * 12}px, 0)`;
   });
 
   hero.addEventListener("mouseleave", () => {
@@ -63,7 +65,34 @@ function initHeroParallax() {
   });
 }
 
-// 3. Scroll Progress, Active Nav Pill, Reveal & Back-to-Top
+// 3. Ambient Cursor Glow Follower
+function initCursorGlow() {
+  if (window.matchMedia("(pointer: coarse)").matches) return;
+  const glow = document.createElement("div");
+  glow.className = "cursor-glow";
+  document.body.appendChild(glow);
+
+  let targetX = -500;
+  let targetY = -500;
+  let curX = -500;
+  let curY = -500;
+
+  window.addEventListener("mousemove", e => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+  }, { passive: true });
+
+  function loop() {
+    curX += (targetX - curX) * 0.14;
+    curY += (targetY - curY) * 0.14;
+    glow.style.left = `${curX}px`;
+    glow.style.top = `${curY}px`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+}
+
+// 4. Scroll Progress, Active Nav Pill, Reveal & Back-to-Top
 function initScrollEffects() {
   const progressBar = document.getElementById("scroll-progress");
   const backToTop = document.getElementById("back-to-top");
@@ -118,7 +147,7 @@ function initScrollEffects() {
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 }
 
-// 4. Skill Category Filter
+// 5. Skill Category Filter
 function initSkillFilters() {
   const buttons = document.querySelectorAll(".filter-btn");
   const pills = document.querySelectorAll(".skill-pill");
@@ -137,30 +166,138 @@ function initSkillFilters() {
   });
 }
 
-// 5. 3D Tilt & Spotlight on Project Cards
-function initProjectTiltAndSpotlight() {
-  const cards = document.querySelectorAll(".project-card");
-  cards.forEach(card => {
-    card.addEventListener("mousemove", e => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+// 6. Interactive 3D Orbiting Projects Carousel
+function initOrbitProjects() {
+  const stage = document.getElementById("orbit-stage");
+  const cards = Array.from(document.querySelectorAll(".orbit-card"));
+  const dotsWrap = document.getElementById("orbit-dots");
+  const prevBtn = document.getElementById("orbit-prev");
+  const nextBtn = document.getElementById("orbit-next");
+  const toggleBtn = document.getElementById("orbit-toggle");
 
-      card.style.setProperty("--mouse-x", `${x}px`);
-      card.style.setProperty("--mouse-y", `${y}px`);
+  if (!stage || cards.length === 0) return;
 
-      const rotateX = ((y / rect.height) - 0.5) * -5;
-      const rotateY = ((x / rect.width) - 0.5) * 5;
-      card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+  const total = cards.length;
+  let activeIndex = 0;
+  let autoPlay = true;
+  let hovered = false;
+  let timer = null;
+
+  // Build pagination dots
+  const dots = cards.map((_, idx) => {
+    const dot = document.createElement("button");
+    dot.className = "orbit-dot";
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Show project ${idx + 1}`);
+    dot.addEventListener("click", () => goTo(idx));
+    dotsWrap?.appendChild(dot);
+    return dot;
+  });
+
+  function render() {
+    const compact = window.innerWidth < 760;
+    const radiusX = compact ? 155 : 290;
+    const radiusZ = compact ? 110 : 190;
+
+    cards.forEach((card, i) => {
+      let offset = i - activeIndex;
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+
+      const angle = (offset / total) * Math.PI * 2;
+      const x = Math.sin(angle) * radiusX;
+      const z = Math.cos(angle) * radiusZ - radiusZ;
+      const rotateY = -Math.sin(angle) * 26;
+      const scale = 0.72 + ((Math.cos(angle) + 1) / 2) * 0.28;
+      const opacity = offset === 0 ? 1 : Math.max(0.28, 0.78 - Math.abs(offset) * 0.22);
+      const zIndex = Math.round(Math.cos(angle) * 100) + 100;
+
+      card.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${rotateY}deg) scale(${scale})`;
+      card.style.opacity = `${opacity}`;
+      card.style.zIndex = `${zIndex}`;
+      card.classList.toggle("is-active", offset === 0);
     });
 
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "";
+    dots.forEach((d, i) => d.classList.toggle("active", i === activeIndex));
+  }
+
+  function goTo(idx) {
+    activeIndex = ((idx % total) + total) % total;
+    render();
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (!autoPlay) return;
+    timer = setInterval(() => {
+      if (!hovered) goTo(activeIndex + 1);
+    }, 3200);
+  }
+
+  function stopAuto() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  prevBtn?.addEventListener("click", () => { goTo(activeIndex - 1); startAuto(); });
+  nextBtn?.addEventListener("click", () => { goTo(activeIndex + 1); startAuto(); });
+
+  toggleBtn?.addEventListener("click", () => {
+    autoPlay = !autoPlay;
+    const icon = toggleBtn.querySelector("i");
+    if (icon) icon.className = autoPlay ? "fas fa-pause" : "fas fa-play";
+    if (autoPlay) startAuto();
+    else stopAuto();
+  });
+
+  // Click side cards to bring them to front
+  cards.forEach((card, idx) => {
+    card.addEventListener("click", e => {
+      if (e.target.closest("a")) return;
+      if (idx !== activeIndex) {
+        goTo(idx);
+        startAuto();
+      }
+    });
+  });
+
+  // Pause on hover
+  stage.addEventListener("mouseenter", () => { hovered = true; });
+  stage.addEventListener("mouseleave", () => { hovered = false; });
+
+  // Drag / Touch Swipe
+  let dragStartX = null;
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest("a")) return;
+    dragStartX = e.clientX;
+  });
+  window.addEventListener("pointerup", e => {
+    if (dragStartX === null) return;
+    const delta = e.clientX - dragStartX;
+    dragStartX = null;
+    if (Math.abs(delta) > 40) {
+      goTo(delta < 0 ? activeIndex + 1 : activeIndex - 1);
+      startAuto();
+    }
+  });
+
+  window.addEventListener("resize", render);
+  render();
+  startAuto();
+}
+
+// 7. Mouse Spotlight on Cards
+function initCardSpotlight() {
+  document.querySelectorAll(".project-card").forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
     });
   });
 }
 
-// 6. Copy to Clipboard + Toast
+// 8. Copy to Clipboard + Toast
 function showToast(message) {
   const toast = document.getElementById("toast");
   if (!toast) return;
@@ -185,7 +322,7 @@ function initCopyButtons() {
   });
 }
 
-// 7. Quick Mailto Contact Form
+// 9. Quick Mailto Contact Form
 function initContactForm() {
   const form = document.getElementById("contact-form");
   form?.addEventListener("submit", e => {
