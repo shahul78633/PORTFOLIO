@@ -3,252 +3,347 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shahul Hameed Khan — B.Sc. Computer Science (AI & Data Science) student, web developer, and problem solver." />
   <title>Shahul Hameed Khan | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
-  <style>
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: linear-gradient(120deg, #f4f4f4 60%, #e0e7ef 100%);
-      color: #222;
-    }
-    header {
-      background: #222c36;
-      color: white;
-      padding: 2rem 1rem 1rem 1rem;
-      text-align: center;
-      position: relative;
-    }
-    .profile-img {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      border: 4px solid #fff;
-      object-fit: cover;
-      margin-top: -60px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
-      background: #fff;
-    }
-    nav {
-      margin-top: 1rem;
-    }
-    nav a {
-      margin: 0 1.2rem;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    nav a:hover {
-      color: #ffd166;
-    }
-    .social-links {
-      margin-top: 0.8rem;
-    }
-    .social-links a {
-      color: #ffd166;
-      margin: 0 0.5rem;
-      font-size: 1.3rem;
-      transition: color 0.2s;
-    }
-    .social-links a:hover {
-      color: #fff;
-    }
-    main {
-      max-width: 900px;
-      margin: 2rem auto;
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 4px 24px rgba(44,62,80,0.07);
-      padding: 2rem;
-    }
-    section {
-      margin-bottom: 2.5rem;
-      animation: fadeIn 1s;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(30px);}
-      to { opacity: 1; transform: none;}
-    }
-    h2 {
-      color: #222c36;
-      margin-bottom: 1rem;
-      border-left: 4px solid #ffd166;
-      padding-left: 0.7rem;
-      font-size: 1.5rem;
-    }
-    ul.skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      list-style: none;
-      padding: 0;
-    }
-    ul.skills-list li {
-      background: #e0e7ef;
-      color: #222c36;
-      padding: 0.7rem 1.2rem;
-      border-radius: 24px;
-      font-weight: 500;
-      box-shadow: 0 2px 8px rgba(44,62,80,0.04);
-      transition: background 0.2s;
-    }
-    ul.skills-list li:hover {
-      background: #ffd166;
-      color: #222c36;
-    }
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-    .project-card {
-      background: #f8fafc;
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(44,62,80,0.06);
-      padding: 1.2rem;
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-    .project-card:hover {
-      transform: translateY(-6px) scale(1.03);
-      box-shadow: 0 8px 24px rgba(44,62,80,0.13);
-    }
-    .project-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-      color: #222c36;
-    }
-    .project-desc {
-      flex: 1;
-      color: #444;
-      margin-bottom: 0.7rem;
-    }
-    .project-links a {
-      color: #222c36;
-      margin-right: 0.7rem;
-      font-size: 1.1rem;
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .project-links a:hover {
-      color: #ffd166;
-    }
-    .contact-info p {
-      margin: 0.4rem 0;
-    }
-    footer {
-      text-align: center;
-      padding: 1.2rem;
-      background: #222c36;
-      color: #fff;
-      border-radius: 0 0 16px 16px;
-      margin: 2rem auto 0 auto;
-      max-width: 900px;
-      font-size: 1rem;
-    }
-    @media (max-width: 600px) {
-      main { padding: 1rem; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .profile-img { width: 90px; height: 90px; margin-top: -45px;}
-    }
-  </style>
 </head>
 <body>
-  <header>
-    <img src="profile.jpg" alt="Shahul Hameed Khan" class="profile-img" />
-    <h1>Shahul Hameed Khan</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#certificates">Certificates</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="social-links">
-      <a href="https://github.com/shahulhameedkhan" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://linkedin.com/in/shahulhameedkhan" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="mailto:shahulhameedkhanm@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">Shahul<span class="brand-dot">.</span></a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <p>
-        I'm Shahul Hameed Khan, a second-year B.Sc. Computer Science student specializing in Artificial Intelligence and Data Science. I’m passionate about building intuitive web interfaces and exploring intelligent systems that solve real-world problems. With a strong foundation in HTML, CSS, JavaScript, and Python, I enjoy turning ideas into clean, functional code. I'm always eager to learn, collaborate, and grow in the tech space.
-      </p>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="status-badge">
+          <span class="pulse-dot"></span>
+          <span>Open to Internships &amp; Collaborations</span>
+        </div>
+
+        <h1>Hi, I'm <span class="gradient-text">Shahul Hameed Khan</span></h1>
+
+        <p class="hero-subtitle">
+          <span id="typing-text"></span><span class="cursor-blink" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero-desc">
+          Second-year B.Sc. Computer Science student specializing in Artificial Intelligence &amp; Data Science.
+          I build clean, responsive web interfaces and explore intelligent systems that solve real-world problems.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-rocket"></i> Explore Projects
+          </a>
+          <a href="./IBMDesign20250911-31-foveu9.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fas fa-award"></i> View Certificate
+          </a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://github.com/shahul78633" target="_blank" rel="noopener" class="social-pill" title="GitHub" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://linkedin.com/in/shahulhameedkhan" target="_blank" rel="noopener" class="social-pill" title="LinkedIn" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="mailto:shahulhameedkhanm@gmail.com" class="social-pill" title="Email" aria-label="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <div class="avatar-ring">
+          <img
+            src="./WhatsApp Image 2025-09-12 at 10.26.29 AM.jpeg"
+            alt="Shahul Hameed Khan"
+            class="profile-img"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%230d1424%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22bold%22>SK</text></svg>';"
+          />
+        </div>
+      </div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul class="skills-list">
-        <li>HTML5</li>
-        <li>CSS3</li>
-        <li>JavaScript (ES6+)</li>
-        <li>Python</li>
-        <li>React.js</li>
-        <li>Git & GitHub</li>
-        <li>Data Science</li>
-        <li>AI/ML Basics</li>
-      </ul>
-    </section>
+    <!-- About -->
+    <section id="about" class="section reveal">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">01 / Introduction</span>
+          <h2 class="section-title">About Me</h2>
+        </div>
+      </div>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-title">Personal Portfolio Website</div>
-          <div class="project-desc">A responsive portfolio website to showcase my skills, projects, and contact information. Built with HTML, CSS, and JavaScript.</div>
-          <div class="project-links">
-            <a href="#" title="View Live"><i class="fas fa-external-link-alt"></i></a>
-            <a href="#" title="Source Code"><i class="fab fa-github"></i></a>
-          </div>
+      <div class="about-grid">
+        <div class="glass-card about-text">
+          <p>
+            I'm <strong>Shahul Hameed Khan</strong>, a second-year B.Sc. Computer Science student specializing in Artificial Intelligence and Data Science. I’m passionate about building intuitive web interfaces and exploring intelligent systems that solve real-world problems. With a strong foundation in HTML, CSS, JavaScript, and Python, I enjoy turning ideas into clean, functional code and continuously learning new technologies.
+          </p>
         </div>
-        <div class="project-card">
-          <div class="project-title">Weather App</div>
-          <div class="project-desc">A simple weather app using JavaScript and OpenWeatherMap API to display real-time weather data for any city.</div>
-          <div class="project-links">
-            <a href="#" title="View Live"><i class="fas fa-external-link-alt"></i></a>
-            <a href="#" title="Source Code"><i class="fab fa-github"></i></a>
+
+        <div class="glass-card about-stats">
+          <div class="stat-box">
+            <div class="stat-value">AI &amp; DS</div>
+            <div class="stat-label">Specialization</div>
           </div>
-        </div>
-        <div class="project-card">
-          <div class="project-title">AI Chatbot (Python)</div>
-          <div class="project-desc">A basic AI chatbot built with Python and NLTK, capable of answering simple queries and learning from user input.</div>
-          <div class="project-links">
-            <a href="#" title="Source Code"><i class="fab fa-github"></i></a>
+          <div class="stat-box">
+            <div class="stat-value">8+</div>
+            <div class="stat-label">Core Skills</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">3+</div>
+            <div class="stat-label">Featured Projects</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">TN, IN</div>
+            <div class="stat-label">Based In</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="certificates">
-      <h2>Certificates</h2>
-      <p>You can download my certificates from the following links:</p>
-      <ul>
-        <li><a href="E:\portfolio\IBMDesign20250911-31-foveu9.pdf" title="Certificate">Certificate</a></li>
-      </ul>
+    <!-- Skills -->
+    <section id="skills" class="section reveal">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">02 / Capabilities</span>
+          <h2 class="section-title">Skills &amp; Stack</h2>
+        </div>
+
+        <div class="skills-filter" role="group" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="ai">AI &amp; Data</button>
+          <button class="filter-btn" data-filter="tools">Tools</button>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-pill" data-category="web"><i class="fab fa-html5"></i><span>HTML5</span></div>
+        <div class="skill-pill" data-category="web"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+        <div class="skill-pill" data-category="web"><i class="fab fa-js"></i><span>JavaScript (ES6+)</span></div>
+        <div class="skill-pill" data-category="web"><i class="fab fa-react"></i><span>React.js</span></div>
+        <div class="skill-pill" data-category="ai"><i class="fab fa-python"></i><span>Python</span></div>
+        <div class="skill-pill" data-category="ai"><i class="fas fa-chart-line"></i><span>Data Science</span></div>
+        <div class="skill-pill" data-category="ai"><i class="fas fa-brain"></i><span>AI / ML Basics</span></div>
+        <div class="skill-pill" data-category="tools"><i class="fab fa-git-alt"></i><span>Git &amp; GitHub</span></div>
+      </div>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="contact-info">
-        <p><strong>Email:</strong> <a href="mailto:shahulhameedkhanm@gmail.com">shahulhameedkhanm@gmail.com</a></p>
-        <p><strong>Phone:</strong> +91-9865757700</p>
-        <p><strong>Location:</strong> Tamil Nadu, India</p>
+    <!-- Projects -->
+    <section id="projects" class="section reveal">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">03 / Selected Work</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="glass-card project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-icon"><i class="fas fa-laptop-code"></i></span>
+              <div class="project-links">
+                <a href="https://shahul78633.github.io/PORTFOLIO/" target="_blank" rel="noopener" title="View Live" aria-label="View Live Portfolio">
+                  <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <a href="https://github.com/shahul78633/PORTFOLIO" target="_blank" rel="noopener" title="Source Code" aria-label="Portfolio Source Code">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Personal Portfolio Website</h3>
+            <p class="project-desc">
+              A responsive glassmorphic portfolio website with interactive particle canvas, 3D tilt cards, theme switcher, and scroll animations.
+            </p>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+          </div>
+        </article>
+
+        <article class="glass-card project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-icon"><i class="fas fa-cloud-sun"></i></span>
+              <div class="project-links">
+                <a href="https://github.com/shahul78633" target="_blank" rel="noopener" title="GitHub Repositories" aria-label="Weather App Source">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">Weather App</h3>
+            <p class="project-desc">
+              A real-time weather dashboard built with JavaScript and the OpenWeatherMap API to display live forecasts and conditions for any city.
+            </p>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">REST API</span>
+            <span class="tech-tag">CSS3</span>
+          </div>
+        </article>
+
+        <article class="glass-card project-card">
+          <div>
+            <div class="project-top">
+              <span class="project-icon"><i class="fas fa-robot"></i></span>
+              <div class="project-links">
+                <a href="https://github.com/shahul78633" target="_blank" rel="noopener" title="GitHub Repositories" aria-label="AI Chatbot Source">
+                  <i class="fab fa-github"></i>
+                </a>
+              </div>
+            </div>
+            <h3 class="project-title">AI Chatbot (Python)</h3>
+            <p class="project-desc">
+              An NLP-powered chatbot built with Python and NLTK, capable of answering user queries and improving responses from conversational input.
+            </p>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">NLTK</span>
+            <span class="tech-tag">NLP</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="section reveal">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">04 / Credentials</span>
+          <h2 class="section-title">Certificates</h2>
+        </div>
+      </div>
+
+      <div class="glass-card cert-card">
+        <div class="cert-info">
+          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div>
+            <h3>IBM Design Thinking / Credential</h3>
+            <p>Verified certificate PDF included in this portfolio repository.</p>
+          </div>
+        </div>
+        <div class="cert-actions">
+          <a href="./IBMDesign20250911-31-foveu9.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fas fa-eye"></i> View PDF
+          </a>
+          <a href="./IBMDesign20250911-31-foveu9.pdf" download class="btn btn-primary">
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section reveal">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">05 / Get In Touch</span>
+          <h2 class="section-title">Contact</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-left">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <span class="contact-label">Email</span>
+                <a href="mailto:shahulhameedkhanm@gmail.com" class="contact-val">shahulhameedkhanm@gmail.com</a>
+              </div>
+            </div>
+            <button class="copy-btn" data-copy="shahulhameedkhanm@gmail.com" type="button">Copy</button>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-left">
+              <i class="fas fa-phone"></i>
+              <div>
+                <span class="contact-label">Phone</span>
+                <a href="tel:+919865757700" class="contact-val">+91-9865757700</a>
+              </div>
+            </div>
+            <button class="copy-btn" data-copy="+91-9865757700" type="button">Copy</button>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-left">
+              <i class="fas fa-location-dot"></i>
+              <div>
+                <span class="contact-label">Location</span>
+                <span class="contact-val">Tamil Nadu, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="glass-card contact-form" id="contact-form">
+          <div class="form-group">
+            <label for="sender-name">Your Name</label>
+            <input type="text" id="sender-name" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="sender-subject">Subject</label>
+            <input type="text" id="sender-subject" placeholder="Project Collaboration" required />
+          </div>
+          <div class="form-group">
+            <label for="sender-message">Message</label>
+            <textarea id="sender-message" rows="3" placeholder="Hi Shahul, I'd love to connect..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2025 Shahul Hameed Khan &mdash; Connect with me on <a href="https://github.com/shahulhameedkhan" style="color:#ffd166;">GitHub</a></p>
+    <p>&copy; 2025–2026 Shahul Hameed Khan &mdash; Built with care &bull; <a href="https://github.com/shahul78633" target="_blank" rel="noopener">GitHub</a></p>
   </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
