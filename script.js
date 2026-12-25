@@ -44,11 +44,10 @@ function initNavbar() {
   });
 }
 
-// 2. Subtle Mouse Parallax on Giant Display Name & Portrait
+// 2. Subtle Mouse Parallax on Giant Display Name & Full-Bleed Portrait
 function initHeroParallax() {
   const hero = document.querySelector(".hero");
   const nameEl = document.getElementById("hero-display-name");
-  const overlayEl = document.querySelector(".hero-title-overlay");
   const portraitEl = document.getElementById("hero-portrait-wrap");
   if (!hero || !nameEl || !portraitEl) return;
 
@@ -58,15 +57,12 @@ function initHeroParallax() {
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-    const textTransform = `translate3d(${x * -14}px, ${y * -8}px, 0)`;
-    nameEl.style.transform = textTransform;
-    if (overlayEl) overlayEl.style.transform = textTransform;
-    portraitEl.style.transform = `translate(calc(-50% + ${x * 16}px), calc(-44% + ${y * 10}px))`;
+    nameEl.style.transform = `translate3d(${x * -14}px, ${y * -8}px, 0)`;
+    portraitEl.style.transform = `scale(1.03) translate3d(${x * 10}px, ${y * 6}px, 0)`;
   });
 
   hero.addEventListener("mouseleave", () => {
     nameEl.style.transform = "";
-    if (overlayEl) overlayEl.style.transform = "";
     portraitEl.style.transform = "";
   });
 }
