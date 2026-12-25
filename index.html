@@ -18,72 +18,63 @@
 
   <header class="navbar">
     <div class="nav-container">
-      <a href="#top" class="brand-logo">Shahul.dev</a>
+      <a href="#top" class="brand-logo">Shahul.</a>
 
-      <div class="nav-pill-wrap" id="nav-pill-wrap">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#top" class="active">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#achievements">Credentials</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+      <div class="nav-right">
+        <div class="nav-pill-wrap" id="nav-pill-wrap">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#top" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#achievements">Credentials</a></li>
+          </ul>
+        </div>
+
+        <a href="mailto:shahulhameedkhanm@gmail.com" class="nav-cta">shahulhameedkhanm@gmail.com</a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
       </div>
-
-      <div class="nav-status">
-        <span class="status-dot"></span>
-        <span>AI Engineer Intern</span>
-      </div>
-
-      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
-        <i class="fas fa-bars"></i>
-      </button>
     </div>
   </header>
 
   <main class="container" id="top">
-    <!-- Hero -->
+    <!-- Bazil-Inspired Centered Monochrome Hero -->
     <section class="hero">
-      <div class="hero-top-meta">
-        <span class="hero-hello">Hello, I'm</span>
-        <span class="hero-role">AI &amp; Data Science Developer</span>
-      </div>
+      <p class="hero-intro">&#x1F44B;, my name is Shahul and I am an</p>
 
       <div class="hero-stage">
-        <h1 class="hero-display-name" id="hero-display-name">
-          SHAH<span class="name-fade">UL</span>
-        </h1>
+        <div class="hero-title-layer" id="hero-display-name">
+          <div class="hero-line-solid">AI Engineer</div>
+          <div class="hero-line-outline">&amp; Web Developer</div>
+        </div>
 
         <div class="hero-portrait-wrap" id="hero-portrait-wrap">
           <img
             src="./profile.jpg"
             alt="Shahul Hameed Khan"
             class="hero-portrait"
-            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 380%22><rect width=%22300%22 height=%22380%22 fill=%22%23111a2e%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2284%22 font-weight=%22bold%22>SK</text></svg>';"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 380%22><rect width=%22300%22 height=%22380%22 fill=%22%23f6f6f6%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23111111%22 font-family=%22sans-serif%22 font-size=%2284%22 font-weight=%22bold%22>SK</text></svg>';"
           />
+        </div>
+
+        <div class="hero-title-overlay" aria-hidden="true">
+          <div class="hero-line-solid">AI Engineer</div>
+          <div class="hero-line-outline">&amp; Web Developer</div>
         </div>
       </div>
 
-      <div class="hero-bottom">
-        <div class="hero-bio-block">
-          <p class="hero-desc">
-            AI &amp; Data Science student building end-to-end ML systems, offline LLM assistants, computer vision pipelines, and intuitive web interfaces.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-dark">
-              View selected work <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="#contact" class="text-link">
-              Get in touch <i class="fas fa-arrow-down"></i>
-            </a>
-          </div>
-        </div>
+      <div class="hero-meta-row">
+        <span>based in Erode, Tamil Nadu.</span>
+        <span>Python &bull; TensorFlow &bull; OpenCV &bull; Ollama</span>
+      </div>
 
-        <a href="#about" class="scroll-circle-btn" aria-label="Scroll to About section" title="Scroll down">
-          <i class="fas fa-arrow-down"></i>
-        </a>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-solid">Explore my projects</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
       </div>
     </section>
 
@@ -580,7 +571,7 @@
             <label for="sender-message">Message</label>
             <textarea id="sender-message" rows="3" placeholder="Hi Shahul, I'd love to connect..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-dark">
+          <button type="submit" class="btn btn-solid">
             Send message <i class="fas fa-arrow-right"></i>
           </button>
         </form>
