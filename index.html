@@ -3,95 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Shahul Hameed Khan — B.Sc. Computer Science (AI & Data Science) student, web developer, and problem solver." />
+  <meta name="description" content="Shahul Hameed Khan — B.Sc. Computer Science (AI & Data Science) developer building clean web experiences and intelligent systems." />
   <title>Shahul Hameed Khan | Portfolio</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress"></div>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="ambient-orb orb-1" aria-hidden="true"></div>
-  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="navbar">
     <div class="nav-container">
-      <a href="#" class="brand-logo">Shahul<span class="brand-dot">.</span></a>
+      <a href="#top" class="brand-logo">Shahul.dev</a>
 
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#certificates">Certificates</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
-          <i class="fas fa-sun"></i>
-        </button>
-        <button class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
-          <i class="fas fa-bars"></i>
-        </button>
+      <div class="nav-pill-wrap" id="nav-pill-wrap">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#top" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </div>
+
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        <span>Available for work</span>
+      </div>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+        <i class="fas fa-bars"></i>
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero -->
+  <main class="container" id="top">
+    <!-- Editorial Hero -->
     <section class="hero">
-      <div class="hero-content">
-        <div class="status-badge">
-          <span class="pulse-dot"></span>
-          <span>Open to Internships &amp; Collaborations</span>
-        </div>
-
-        <h1>Hi, I'm <span class="gradient-text">Shahul Hameed Khan</span></h1>
-
-        <p class="hero-subtitle">
-          <span id="typing-text"></span><span class="cursor-blink" aria-hidden="true"></span>
-        </p>
-
-        <p class="hero-desc">
-          Second-year B.Sc. Computer Science student specializing in Artificial Intelligence &amp; Data Science.
-          I build clean, responsive web interfaces and explore intelligent systems that solve real-world problems.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">
-            <i class="fas fa-rocket"></i> Explore Projects
-          </a>
-          <a href="./IBMDesign20250911-31-foveu9.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
-            <i class="fas fa-award"></i> View Certificate
-          </a>
-        </div>
-
-        <div class="hero-socials">
-          <a href="https://github.com/shahul78633" target="_blank" rel="noopener" class="social-pill" title="GitHub" aria-label="GitHub">
-            <i class="fab fa-github"></i>
-          </a>
-          <a href="https://linkedin.com/in/shahulhameedkhan" target="_blank" rel="noopener" class="social-pill" title="LinkedIn" aria-label="LinkedIn">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="mailto:shahulhameedkhanm@gmail.com" class="social-pill" title="Email" aria-label="Email">
-            <i class="fas fa-envelope"></i>
-          </a>
-        </div>
+      <div class="hero-top-meta">
+        <span class="hero-hello">Hello, I'm</span>
+        <span class="hero-role">AI &amp; Data Science Developer</span>
       </div>
 
-      <div class="hero-avatar-wrap">
-        <div class="avatar-ring">
+      <div class="hero-stage">
+        <h1 class="hero-display-name" id="hero-display-name">
+          SHAH<span class="name-fade">UL</span>
+        </h1>
+
+        <div class="hero-portrait-wrap" id="hero-portrait-wrap">
           <img
             src="./WhatsApp Image 2025-09-12 at 10.26.29 AM.jpeg"
             alt="Shahul Hameed Khan"
-            class="profile-img"
-            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%230d1424%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22bold%22>SK</text></svg>';"
+            class="hero-portrait"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 380%22><rect width=%22300%22 height=%22380%22 fill=%22%23eceae3%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23141414%22 font-family=%22sans-serif%22 font-size=%2284%22 font-weight=%22bold%22>SK</text></svg>';"
           />
         </div>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-bio-block">
+          <p class="hero-desc">
+            A developer who turns ideas into digital experiences &mdash; from AI-powered systems to intuitive web interfaces.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-dark">
+              View selected work <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="./IBMDesign20250911-31-foveu9.pdf" target="_blank" rel="noopener" class="text-link">
+              View certificate <i class="fas fa-arrow-down"></i>
+            </a>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-circle-btn" aria-label="Scroll to About section" title="Scroll down">
+          <i class="fas fa-arrow-down"></i>
+        </a>
       </div>
     </section>
 
@@ -105,28 +96,31 @@
       </div>
 
       <div class="about-grid">
-        <div class="glass-card about-text">
-          <p>
-            I'm <strong>Shahul Hameed Khan</strong>, a second-year B.Sc. Computer Science student specializing in Artificial Intelligence and Data Science. I’m passionate about building intuitive web interfaces and exploring intelligent systems that solve real-world problems. With a strong foundation in HTML, CSS, JavaScript, and Python, I enjoy turning ideas into clean, functional code and continuously learning new technologies.
+        <div class="card">
+          <p class="about-lead">
+            Second-year B.Sc. Computer Science student specializing in Artificial Intelligence &amp; Data Science.
+          </p>
+          <p class="about-body">
+            I’m passionate about building intuitive web interfaces and exploring intelligent systems that solve real-world problems. With a strong foundation in HTML, CSS, JavaScript, and Python, I enjoy turning ideas into clean, functional code and continuously learning new technologies.
           </p>
         </div>
 
-        <div class="glass-card about-stats">
-          <div class="stat-box">
-            <div class="stat-value">AI &amp; DS</div>
+        <div class="card stats-grid">
+          <div class="stat-item">
+            <div class="stat-num">AI &amp; DS</div>
             <div class="stat-label">Specialization</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">8+</div>
-            <div class="stat-label">Core Skills</div>
+          <div class="stat-item">
+            <div class="stat-num">8+</div>
+            <div class="stat-label">Core Technologies</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">3+</div>
+          <div class="stat-item">
+            <div class="stat-num">3+</div>
             <div class="stat-label">Featured Projects</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value">TN, IN</div>
-            <div class="stat-label">Based In</div>
+          <div class="stat-item">
+            <div class="stat-num">TN, IN</div>
+            <div class="stat-label">Tamil Nadu, India</div>
           </div>
         </div>
       </div>
@@ -170,12 +164,12 @@
       </div>
 
       <div class="projects-grid">
-        <article class="glass-card project-card">
+        <article class="card project-card">
           <div>
-            <div class="project-top">
-              <span class="project-icon"><i class="fas fa-laptop-code"></i></span>
+            <div class="project-head">
+              <span class="project-index">01</span>
               <div class="project-links">
-                <a href="https://shahul78633.github.io/PORTFOLIO/" target="_blank" rel="noopener" title="View Live" aria-label="View Live Portfolio">
+                <a href="https://portfolio-two-orcin-60.vercel.app" target="_blank" rel="noopener" title="View Live" aria-label="View Live Portfolio">
                   <i class="fas fa-arrow-up-right-from-square"></i>
                 </a>
                 <a href="https://github.com/shahul78633/PORTFOLIO" target="_blank" rel="noopener" title="Source Code" aria-label="Portfolio Source Code">
@@ -185,7 +179,7 @@
             </div>
             <h3 class="project-title">Personal Portfolio Website</h3>
             <p class="project-desc">
-              A responsive glassmorphic portfolio website with interactive particle canvas, 3D tilt cards, theme switcher, and scroll animations.
+              An editorial minimalist portfolio with oversized typography, mouse-parallax hero, 3D tilt cards, and scroll-spy navigation.
             </p>
           </div>
           <div class="tech-tags">
@@ -195,10 +189,10 @@
           </div>
         </article>
 
-        <article class="glass-card project-card">
+        <article class="card project-card">
           <div>
-            <div class="project-top">
-              <span class="project-icon"><i class="fas fa-cloud-sun"></i></span>
+            <div class="project-head">
+              <span class="project-index">02</span>
               <div class="project-links">
                 <a href="https://github.com/shahul78633" target="_blank" rel="noopener" title="GitHub Repositories" aria-label="Weather App Source">
                   <i class="fab fa-github"></i>
@@ -217,10 +211,10 @@
           </div>
         </article>
 
-        <article class="glass-card project-card">
+        <article class="card project-card">
           <div>
-            <div class="project-top">
-              <span class="project-icon"><i class="fas fa-robot"></i></span>
+            <div class="project-head">
+              <span class="project-index">03</span>
               <div class="project-links">
                 <a href="https://github.com/shahul78633" target="_blank" rel="noopener" title="GitHub Repositories" aria-label="AI Chatbot Source">
                   <i class="fab fa-github"></i>
@@ -250,19 +244,19 @@
         </div>
       </div>
 
-      <div class="glass-card cert-card">
+      <div class="card cert-card">
         <div class="cert-info">
-          <div class="cert-badge"><i class="fas fa-certificate"></i></div>
+          <div class="cert-icon"><i class="fas fa-award"></i></div>
           <div>
-            <h3>IBM Design Thinking / Credential</h3>
+            <h3>IBM Design Thinking Credential</h3>
             <p>Verified certificate PDF included in this portfolio repository.</p>
           </div>
         </div>
         <div class="cert-actions">
-          <a href="./IBMDesign20250911-31-foveu9.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+          <a href="./IBMDesign20250911-31-foveu9.pdf" target="_blank" rel="noopener" class="btn btn-outline">
             <i class="fas fa-eye"></i> View PDF
           </a>
-          <a href="./IBMDesign20250911-31-foveu9.pdf" download class="btn btn-primary">
+          <a href="./IBMDesign20250911-31-foveu9.pdf" download class="btn btn-dark">
             <i class="fas fa-download"></i> Download
           </a>
         </div>
@@ -313,7 +307,7 @@
           </div>
         </div>
 
-        <form class="glass-card contact-form" id="contact-form">
+        <form class="card contact-form" id="contact-form">
           <div class="form-group">
             <label for="sender-name">Your Name</label>
             <input type="text" id="sender-name" placeholder="Jane Doe" required />
@@ -326,8 +320,8 @@
             <label for="sender-message">Message</label>
             <textarea id="sender-message" rows="3" placeholder="Hi Shahul, I'd love to connect..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary">
-            <i class="fas fa-paper-plane"></i> Send Message
+          <button type="submit" class="btn btn-dark">
+            Send message <i class="fas fa-arrow-right"></i>
           </button>
         </form>
       </div>
@@ -335,7 +329,12 @@
   </main>
 
   <footer>
-    <p>&copy; 2025–2026 Shahul Hameed Khan &mdash; Built with care &bull; <a href="https://github.com/shahul78633" target="_blank" rel="noopener">GitHub</a></p>
+    <span>&copy; 2025&ndash;2026 Shahul Hameed Khan</span>
+    <div class="footer-links">
+      <a href="https://github.com/shahul78633" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/shahulhameedkhan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:shahulhameedkhanm@gmail.com">Email</a>
+    </div>
   </footer>
 
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
