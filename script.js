@@ -1,104 +1,69 @@
 // ==========================================================================
-// Shahul Hameed Khan — Portfolio Interactive Script
+// Shahul Hameed Khan — Editorial Portfolio Interactions
 // ==========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
-  initTheme();
   initNavbar();
-  initTypingEffect();
+  initHeroParallax();
   initScrollEffects();
   initSkillFilters();
   initProjectTiltAndSpotlight();
   initCopyButtons();
   initContactForm();
-  initParticleCanvas();
 });
 
-// 1. Theme Toggle (Dark / Light)
-function initTheme() {
-  const toggleBtn = document.getElementById("theme-toggle");
-  const icon = toggleBtn?.querySelector("i");
-  const saved = localStorage.getItem("portfolio-theme") || "dark";
-
-  if (saved === "light") {
-    document.documentElement.setAttribute("data-theme", "light");
-    if (icon) icon.className = "fas fa-moon";
-  }
-
-  toggleBtn?.addEventListener("click", () => {
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const next = isLight ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("portfolio-theme", next);
-    if (icon) {
-      icon.className = next === "light" ? "fas fa-moon" : "fas fa-sun";
-    }
-  });
-}
-
-// 2. Mobile Menu & Smooth Scroll
+// 1. Mobile Nav & Smooth Scroll
 function initNavbar() {
   const menuBtn = document.getElementById("menu-toggle");
-  const navLinks = document.getElementById("nav-links");
+  const navWrap = document.getElementById("nav-pill-wrap");
 
   menuBtn?.addEventListener("click", () => {
-    navLinks?.classList.toggle("open");
+    navWrap?.classList.toggle("open");
   });
 
   document.querySelectorAll('#nav-links a[href^="#"]').forEach(link => {
     link.addEventListener("click", e => {
-      const target = document.querySelector(link.getAttribute("href"));
+      const href = link.getAttribute("href");
+      if (href === "#top") {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        navWrap?.classList.remove("open");
+        return;
+      }
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: "smooth" });
-        navLinks?.classList.remove("open");
+        navWrap?.classList.remove("open");
       }
     });
   });
 }
 
-// 3. Typing Effect for Hero Subtitle
-function initTypingEffect() {
-  const target = document.getElementById("typing-text");
-  if (!target) return;
+// 2. Subtle Mouse Parallax on Giant Display Name & Portrait
+function initHeroParallax() {
+  const hero = document.querySelector(".hero");
+  const nameEl = document.getElementById("hero-display-name");
+  const portraitEl = document.getElementById("hero-portrait-wrap");
+  if (!hero || !nameEl || !portraitEl) return;
 
-  const roles = [
-    "AI & Data Science Student",
-    "Web Interface Developer",
-    "Python & JavaScript Builder",
-    "Curious Problem Solver"
-  ];
+  hero.addEventListener("mousemove", e => {
+    if (window.innerWidth < 900) return;
+    const rect = hero.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
 
-  let roleIdx = 0;
-  let charIdx = 0;
-  let deleting = false;
+    nameEl.style.transform = `translate3d(${x * -14}px, ${y * -8}px, 0)`;
+    portraitEl.style.transform = `translate3d(${x * 18}px, ${y * 12}px, 0)`;
+  });
 
-  function tick() {
-    const current = roles[roleIdx];
-    if (!deleting) {
-      target.textContent = current.slice(0, ++charIdx);
-      if (charIdx === current.length) {
-        deleting = true;
-        setTimeout(tick, 1700);
-        return;
-      }
-      setTimeout(tick, 70);
-    } else {
-      target.textContent = current.slice(0, --charIdx);
-      if (charIdx === 0) {
-        deleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tick, 350);
-        return;
-      }
-      setTimeout(tick, 38);
-    }
-  }
-
-  tick();
+  hero.addEventListener("mouseleave", () => {
+    nameEl.style.transform = "";
+    portraitEl.style.transform = "";
+  });
 }
 
-// 4. Scroll Progress, Active Nav Highlight, Reveal & Back-to-Top
+// 3. Scroll Progress, Active Nav Pill, Reveal & Back-to-Top
 function initScrollEffects() {
   const progressBar = document.getElementById("scroll-progress");
   const backToTop = document.getElementById("back-to-top");
@@ -113,15 +78,20 @@ function initScrollEffects() {
     }
 
     if (backToTop) {
-      backToTop.classList.toggle("visible", scrollTop > 360);
+      backToTop.classList.toggle("visible", scrollTop > 400);
     }
 
-    const scrollPos = scrollTop + 140;
+    if (scrollTop < 220) {
+      navItems.forEach(a => a.classList.remove("active"));
+      document.querySelector('#nav-links a[href="#top"]')?.classList.add("active");
+      return;
+    }
+
+    const scrollPos = scrollTop + 160;
     sections.forEach(sec => {
       if (sec.offsetTop <= scrollPos && sec.offsetTop + sec.offsetHeight > scrollPos) {
         navItems.forEach(a => a.classList.remove("active"));
-        const active = document.querySelector(`#nav-links a[href="#${sec.id}"]`);
-        active?.classList.add("active");
+        document.querySelector(`#nav-links a[href="#${sec.id}"]`)?.classList.add("active");
       }
     });
   };
@@ -133,7 +103,6 @@ function initScrollEffects() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  // IntersectionObserver for reveal animations
   const observer = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
@@ -149,7 +118,7 @@ function initScrollEffects() {
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 }
 
-// 5. Skill Category Filter
+// 4. Skill Category Filter
 function initSkillFilters() {
   const buttons = document.querySelectorAll(".filter-btn");
   const pills = document.querySelectorAll(".skill-pill");
@@ -168,7 +137,7 @@ function initSkillFilters() {
   });
 }
 
-// 6. 3D Tilt & Mouse Spotlight on Project Cards
+// 5. 3D Tilt & Spotlight on Project Cards
 function initProjectTiltAndSpotlight() {
   const cards = document.querySelectorAll(".project-card");
   cards.forEach(card => {
@@ -180,8 +149,8 @@ function initProjectTiltAndSpotlight() {
       card.style.setProperty("--mouse-x", `${x}px`);
       card.style.setProperty("--mouse-y", `${y}px`);
 
-      const rotateX = ((y / rect.height) - 0.5) * -7;
-      const rotateY = ((x / rect.width) - 0.5) * 7;
+      const rotateX = ((y / rect.height) - 0.5) * -5;
+      const rotateY = ((x / rect.width) - 0.5) * 5;
       card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
     });
 
@@ -191,7 +160,7 @@ function initProjectTiltAndSpotlight() {
   });
 }
 
-// 7. Copy to Clipboard + Toast
+// 6. Copy to Clipboard + Toast
 function showToast(message) {
   const toast = document.getElementById("toast");
   if (!toast) return;
@@ -216,7 +185,7 @@ function initCopyButtons() {
   });
 }
 
-// 8. Quick Mailto Contact Form
+// 7. Quick Mailto Contact Form
 function initContactForm() {
   const form = document.getElementById("contact-form");
   form?.addEventListener("submit", e => {
@@ -230,69 +199,4 @@ function initContactForm() {
     window.location.href = `mailto:shahulhameedkhanm@gmail.com?subject=${mailSubject}&body=${mailBody}`;
     showToast("Opening your email client...");
   });
-}
-
-// 9. Subtle Interactive Particle Network Canvas
-function initParticleCanvas() {
-  const canvas = document.getElementById("bg-canvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  let particles = [];
-  let width = 0;
-  let height = 0;
-
-  const resize = () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    const count = Math.min(55, Math.floor((width * height) / 24000));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.8 + 0.8
-    }));
-  };
-
-  window.addEventListener("resize", resize);
-  resize();
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    const isLight = document.documentElement.getAttribute("data-theme") === "light";
-    const dotColor = isLight ? "rgba(14, 165, 233, 0.35)" : "rgba(56, 189, 248, 0.4)";
-    const lineColor = isLight ? "rgba(79, 70, 229, 0.08)" : "rgba(129, 140, 248, 0.1)";
-
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = dotColor;
-      ctx.fill();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const q = particles[j];
-        const dx = p.x - q.x;
-        const dy = p.y - q.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 130) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = lineColor;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-
-  draw();
 }
