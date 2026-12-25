@@ -18,7 +18,7 @@
 
   <header class="navbar">
     <div class="nav-container">
-      <a href="#top" class="brand-logo">Shahul.dev</a>
+      <a href="#top" class="brand-logo">Shahul.</a>
 
       <div class="nav-pill-wrap" id="nav-pill-wrap">
         <ul class="nav-links" id="nav-links">
@@ -32,10 +32,9 @@
         </ul>
       </div>
 
-      <div class="nav-status">
-        <span class="status-dot"></span>
-        <span>AI Engineer Intern</span>
-      </div>
+      <a href="mailto:shahulhameedkhanm@gmail.com" class="nav-cta-btn">
+        hello@shahul
+      </a>
 
       <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
         <i class="fas fa-bars"></i>
@@ -44,46 +43,43 @@
   </header>
 
   <main class="container" id="top">
-    <!-- Hero -->
+    <!-- Bazil-Inspired Editorial Hero -->
     <section class="hero">
-      <div class="hero-top-meta">
-        <span class="hero-hello">Hello, I'm</span>
-        <span class="hero-role">AI &amp; Data Science Developer</span>
-      </div>
+      <p class="hero-intro">&#128075;, my name is <strong>Shahul</strong> and I am an</p>
 
       <div class="hero-stage">
-        <h1 class="hero-display-name" id="hero-display-name">
-          SHAH<span class="name-fade">UL</span>
-        </h1>
+        <!-- Back Layer: Solid Line 1 + Outlined Line 2 -->
+        <div class="hero-type-back" id="hero-display-name" aria-hidden="true">
+          <div class="type-solid">AI Engineer</div>
+          <div class="type-outline">&amp; Data Scientist</div>
+        </div>
 
+        <!-- Middle Layer: Centered B&W Portrait -->
         <div class="hero-portrait-wrap" id="hero-portrait-wrap">
           <img
             src="./profile.jpg"
             alt="Shahul Hameed Khan"
             class="hero-portrait"
-            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 380%22><rect width=%22300%22 height=%22380%22 fill=%22%23111a2e%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2284%22 font-weight=%22bold%22>SK</text></svg>';"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 380%22><rect width=%22300%22 height=%22380%22 fill=%22%23ffffff%22/><text x=%2250%25%22 y=%2252%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23111111%22 font-family=%22sans-serif%22 font-size=%2284%22 font-weight=%22bold%22>SK</text></svg>';"
           />
+        </div>
+
+        <!-- Front Overlay Layer: Outlined Text Passing Over Portrait -->
+        <div class="hero-type-front" aria-hidden="true">
+          <div class="type-outline-over">AI Engineer</div>
+          <div class="type-outline-over">&amp; Data Scientist</div>
         </div>
       </div>
 
-      <div class="hero-bottom">
-        <div class="hero-bio-block">
-          <p class="hero-desc">
-            AI &amp; Data Science student building end-to-end ML systems, offline LLM assistants, computer vision pipelines, and intuitive web interfaces.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-dark">
-              View selected work <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="#contact" class="text-link">
-              Get in touch <i class="fas fa-arrow-down"></i>
-            </a>
-          </div>
-        </div>
+      <h1 class="sr-only">Shahul Hameed Khan — AI Engineer &amp; Data Scientist</h1>
 
-        <a href="#about" class="scroll-circle-btn" aria-label="Scroll to About section" title="Scroll down">
-          <i class="fas fa-arrow-down"></i>
-        </a>
+      <div class="hero-bottom-bar">
+        <p class="hero-location">based in Erode, India.</p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-black">View Projects</a>
+          <a href="#contact" class="btn btn-white">Get in Touch</a>
+        </div>
       </div>
     </section>
 
@@ -580,7 +576,7 @@
             <label for="sender-message">Message</label>
             <textarea id="sender-message" rows="3" placeholder="Hi Shahul, I'd love to connect..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-dark">
+          <button type="submit" class="btn btn-black">
             Send message <i class="fas fa-arrow-right"></i>
           </button>
         </form>
